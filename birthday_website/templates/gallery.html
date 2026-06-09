@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Our Memories ❤️</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <h1>Our Memories 📸</h1>
+
+    <div class="gallery">
+
+        <img src="{{ url_for('static', filename='images/photo1.jpg') }}">
+
+        <img src="{{ url_for('static', filename='images/photo2.jpg') }}">
+
+        <img src="{{ url_for('static', filename='images/photo3.jpg') }}">
+
+    </div>
+
+    <br><br>
+
+    <button onclick="window.location.href='/reasons'">
+        Next Surprise 🎁
+    </button>
+
+    <audio id="bg-music" loop>
+    <source src="{{ url_for('static', filename='music.mp3') }}" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bg-music");
+
+const savedTime = localStorage.getItem("musicTime");
+
+if (savedTime) {
+    music.currentTime = parseFloat(savedTime);
+}
+
+music.play().catch(() => {});
+
+setInterval(() => {
+    localStorage.setItem("musicTime", music.currentTime);
+}, 1000);
+</script>
+
+</body>
+</html>

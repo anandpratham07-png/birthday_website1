@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Birthday ❤️</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='script.js') }}">
+    </script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Happy Birthday ❤️</h1>
+
+    <p>A special surprise awaits you...</p>
+
+    <button onclick="startExperience()">
+        Open Memories 📸
+    </button>
+
+</div>
+
+<!-- 🎵 Background Music -->
+<audio id="bg-music" loop>
+    <source src="{{ url_for('static', filename='music.mp3') }}" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bg-music");
+
+// Save music position every second
+setInterval(() => {
+    if (!music.paused) {
+        localStorage.setItem("musicTime", music.currentTime);
+    }
+}, 1000);
+
+function startExperience() {
+
+    music.volume = 0.5;
+
+    music.play()
+        .then(() => {
+
+            // Mark that music has started
+            localStorage.setItem("musicStarted", "true");
+
+            // Give music a moment to begin
+            setTimeout(() => {
+                window.location.href = "/gallery";
+            }, 1000);
+
+        })
+        .catch(error => {
+            console.error("Music playback failed:", error);
+        });
+}
+</script>
+
+</body>
+</html>

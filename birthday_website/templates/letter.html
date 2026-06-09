@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>A Letter For You ❤️</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <h1>💌 A Letter For You</h1>
+
+    <div class="card">
+
+        <p class="letter-text">
+
+            Happy Birthday dear Vidu ❤️
+
+            <br><br>
+
+            Today is all about celebrating the wonderful person you are.
+
+            <br><br>
+
+            Thank you for every smile you've given me,
+            every laugh we've shared,
+            and every memory we've created together.
+
+            <br><br>
+
+            You have brought happiness into my life in ways
+            I never imagined, and I am truly grateful for that.
+
+            <br><br>
+
+            No matter what challenges come our way,
+            I hope you always remember how special,
+            beautiful and important you are.
+
+            <br><br>
+
+            May this year bring you endless happiness,
+            good health, success, unforgettable memories,
+            and countless reasons to smile.
+
+            <br><br>
+
+            I hope all your dreams come true and that
+            this birthday becomes the beginning of one of
+            the best years of your life.
+
+            <br><br>
+
+            Thank you for being you.
+
+            <br><br>
+
+            Enjoy your special day 🎂✨
+
+        </p>
+
+        <br>
+
+        <div style="text-align:right; color:#222; font-family:cursive; font-size:24px;">
+
+            With Love,<br>
+            Pratham ❤️
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <h2>🎉 Happy Birthday 🎉</h2>
+
+    <h3>❤️ Forever Grateful For You ❤️</h3>
+
+    <audio id="bg-music" loop>
+    <source src="{{ url_for('static', filename='music.mp3') }}" type="audio/mpeg">
+</audio>
+
+<script>
+const music = document.getElementById("bg-music");
+
+const savedTime = localStorage.getItem("musicTime");
+
+if (savedTime) {
+    music.currentTime = parseFloat(savedTime);
+}
+
+music.play().catch(() => {});
+
+setInterval(() => {
+    localStorage.setItem("musicTime", music.currentTime);
+}, 1000);
+</script>
+
+</body>
+</html>
